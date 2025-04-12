@@ -1,4 +1,6 @@
 import sys, os.path
+from security import safe_requests
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import requests
@@ -19,7 +21,7 @@ def get_price_history(symbol):
         'period': '1'
     }
 
-    history = requests.get(url, params=payload).json()
+    history = safe_requests.get(url, params=payload).json()
 
     return history
 
@@ -34,7 +36,7 @@ def get_quote(symbol):
         'apikey': key,
     }
 
-    quote = requests.get(url, params=payload).json()
+    quote = safe_requests.get(url, params=payload).json()
 
     return quote
 
@@ -50,7 +52,7 @@ def get_quotes():
         'symbol': 'HOTH,SGRP,PED,TGC,CHEK,HSTO,OEG,NTN,RCON,AVGR,ASRT,DVD'
     }
 
-    quotes = requests.get(url, params=payload).json()
+    quotes = safe_requests.get(url, params=payload).json()
 
     return quotes
 
@@ -91,7 +93,7 @@ def get_total_balance():
         'Authorization': bearer_key
     }
 
-    balance = requests.get(url, headers = headers).json()
+    balance = safe_requests.get(url, headers = headers).json()
 
     return balance
 
@@ -110,7 +112,7 @@ def get_cash_balance():
         'Authorization': bearer_key
     }
 
-    balance = requests.get(url, headers = headers).json()
+    balance = safe_requests.get(url, headers = headers).json()
 
     return balance
 
@@ -136,7 +138,7 @@ def get_positions():
         'Content-Type': 'application/json'
     }
 
-    send_order = requests.get(url, params=payload, headers=headers)
+    send_order = safe_requests.get(url, params=payload, headers=headers)
 
     if send_order.status_code == 401 or send_order.status_code == 403:
         getaccess()
@@ -403,7 +405,7 @@ def query_saved_order():
         'Authorization': bearer_key,
     }
 
-    send_query = requests.get(url, headers = headers).json()
+    send_query = safe_requests.get(url, headers = headers).json()
 
     return send_query
 
@@ -424,7 +426,7 @@ def get_share_balance():
         'Authorization': bearer_key
     }
 
-    balance = requests.get(url, params = payload, headers = headers).json()
+    balance = safe_requests.get(url, params = payload, headers = headers).json()
 
     return balance
 
@@ -432,7 +434,7 @@ def getFloat(symbol):
     url = "https://www.marketwatch.com/investing/stock"
 
     updatedurl = f"{url}/{symbol}?mod=quote_search"
-    quote = requests.get(updatedurl)
+    quote = safe_requests.get(updatedurl)
     soup = BeautifulSoup(quote.content, 'html.parser')
     list_tags = soup.find_all(class_="primary")
     final = str(list_tags[21])
@@ -464,7 +466,7 @@ def getVolume(symbol):
     url = "https://financialmodelingprep.com"
     endpoint = f"{url}/api/v3/quote/{symbol}?apikey={key}"
 
-    data = requests.get(endpoint).json()
+    data = safe_requests.get(endpoint).json()
 
     return data[0]['volume']
 
