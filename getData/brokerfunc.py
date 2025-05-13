@@ -19,7 +19,7 @@ def get_price_history(symbol):
         'period': '1'
     }
 
-    history = requests.get(url, params=payload).json()
+    history = requests.get(url, params=payload, timeout=60).json()
 
     return history
 
@@ -34,7 +34,7 @@ def get_quote(symbol):
         'apikey': key,
     }
 
-    quote = requests.get(url, params=payload).json()
+    quote = requests.get(url, params=payload, timeout=60).json()
 
     return quote
 
@@ -50,7 +50,7 @@ def get_quotes():
         'symbol': 'HOTH,SGRP,PED,TGC,CHEK,HSTO,OEG,NTN,RCON,AVGR,ASRT,DVD'
     }
 
-    quotes = requests.get(url, params=payload).json()
+    quotes = requests.get(url, params=payload, timeout=60).json()
 
     return quotes
 
@@ -91,7 +91,7 @@ def get_total_balance():
         'Authorization': bearer_key
     }
 
-    balance = requests.get(url, headers = headers).json()
+    balance = requests.get(url, headers = headers, timeout=60).json()
 
     return balance
 
@@ -110,7 +110,7 @@ def get_cash_balance():
         'Authorization': bearer_key
     }
 
-    balance = requests.get(url, headers = headers).json()
+    balance = requests.get(url, headers = headers, timeout=60).json()
 
     return balance
 
@@ -136,7 +136,7 @@ def get_positions():
         'Content-Type': 'application/json'
     }
 
-    send_order = requests.get(url, params=payload, headers=headers)
+    send_order = requests.get(url, params=payload, headers=headers, timeout=60)
 
     if send_order.status_code == 401 or send_order.status_code == 403:
         getaccess()
@@ -182,7 +182,7 @@ def buy_stock(number_to_buy, symbol):
         ]
     }
 
-    send_order = requests.post(url, json = payload, headers = headers)
+    send_order = requests.post(url, json = payload, headers = headers, timeout=60)
     
     if send_order.status_code == 200 or send_order.status_code == 201:
         print("Order Placed!")
@@ -301,7 +301,7 @@ def sell_stock(number_to_sell, symbol):
         ]
     }
 
-    send_order = requests.post(url, json = payload, headers = headers)
+    send_order = requests.post(url, json = payload, headers = headers, timeout=60)
     
     if send_order.status_code == 200 or send_order.status_code == 201:
         print("Order Placed!")
@@ -341,7 +341,7 @@ def sell_stock_normal(number_to_sell, symbol):
         ]
     }
 
-    send_order = requests.post(url, json = payload, headers = headers)
+    send_order = requests.post(url, json = payload, headers = headers, timeout=60)
     
     if send_order.status_code == 200 or send_order.status_code == 201:
         print("Order Placed!")
@@ -382,7 +382,7 @@ def place_saved_order(number_to_buy, symbol, typeof):
         ]
     }
 
-    send_order = requests.post(url, json = payload, headers = headers)
+    send_order = requests.post(url, json = payload, headers = headers, timeout=60)
     
     if send_order.status_code == 200 or send_order.status_code == 201:
         print("Order Placed!")
@@ -403,7 +403,7 @@ def query_saved_order():
         'Authorization': bearer_key,
     }
 
-    send_query = requests.get(url, headers = headers).json()
+    send_query = requests.get(url, headers = headers, timeout=60).json()
 
     return send_query
 
@@ -424,7 +424,7 @@ def get_share_balance():
         'Authorization': bearer_key
     }
 
-    balance = requests.get(url, params = payload, headers = headers).json()
+    balance = requests.get(url, params = payload, headers = headers, timeout=60).json()
 
     return balance
 
@@ -432,7 +432,7 @@ def getFloat(symbol):
     url = "https://www.marketwatch.com/investing/stock"
 
     updatedurl = f"{url}/{symbol}?mod=quote_search"
-    quote = requests.get(updatedurl)
+    quote = requests.get(updatedurl, timeout=60)
     soup = BeautifulSoup(quote.content, 'html.parser')
     list_tags = soup.find_all(class_="primary")
     final = str(list_tags[21])
@@ -464,7 +464,7 @@ def getVolume(symbol):
     url = "https://financialmodelingprep.com"
     endpoint = f"{url}/api/v3/quote/{symbol}?apikey={key}"
 
-    data = requests.get(endpoint).json()
+    data = requests.get(endpoint, timeout=60).json()
 
     return data[0]['volume']
 

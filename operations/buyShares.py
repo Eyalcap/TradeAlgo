@@ -29,7 +29,7 @@ print(f"EXECUTING @ {STARTTIME}")
 def buy():
     print("Starting...")
     url = "https://www.tradingview.com/markets/stocks-usa/market-movers-gainers/"
-    siteinfo = requests.get(url)
+    siteinfo = requests.get(url, timeout=60)
         
     i = 0
     content = siteinfo.content

@@ -6,7 +6,7 @@ from getData.brokerfunc import get_quote, getFloat, getVolume
 from bs4 import BeautifulSoup
 
 url = "https://www.tradingview.com/markets/stocks-usa/market-movers-gainers/"
-siteinfo = requests.get(url)
+siteinfo = requests.get(url, timeout=60)
 
 i = 0
 content = siteinfo.content

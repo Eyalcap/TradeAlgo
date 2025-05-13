@@ -86,7 +86,7 @@ def getaccess():
         'redirect_uri': 'http://localhost'
     }
 
-    authreply = requests.post(url, headers = headers, data = payload).json()
+    authreply = requests.post(url, headers = headers, data = payload, timeout=60).json()
     #print(authreply)
     #print(json.dumps(authreply, indent = 4))
 
