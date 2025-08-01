@@ -82,7 +82,7 @@ print(get_access_token())
 def get_total_balance():
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     bearer_key = "Bearer " + access_token
     url = "https://api.tdameritrade.com/v1/accounts"
@@ -101,7 +101,7 @@ def get_total_balance():
 def get_cash_balance():
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     bearer_key = "Bearer " + access_token
     url = "https://api.tdameritrade.com/v1/accounts"
@@ -122,7 +122,7 @@ def get_positions():
     url = f"https://api.tdameritrade.com/v1/accounts/{account_number}"
 
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
 
     bearer_key = "Bearer " + access_token
@@ -149,7 +149,7 @@ def get_positions():
 def buy_stock(number_to_buy, symbol):
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     #try:
     #    from getData.getToken import access_token
@@ -268,7 +268,7 @@ trail_stock("ASRT", 16)
 def sell_stock(number_to_sell, symbol):
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
         
     symbol = str(symbol)
@@ -313,7 +313,7 @@ def sell_stock(number_to_sell, symbol):
 def sell_stock_normal(number_to_sell, symbol):
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     symbol = str(symbol)
     bearer_key = "Bearer " + access_token
@@ -353,7 +353,7 @@ def sell_stock_normal(number_to_sell, symbol):
 def place_saved_order(number_to_buy, symbol, typeof):
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     symbol = str(symbol)
     typeof = str(typeof)
@@ -394,7 +394,7 @@ def place_saved_order(number_to_buy, symbol, typeof):
 def query_saved_order():
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     bearer_key = "Bearer " + access_token
     url = f"https://api.tdameritrade.com/v1/accounts/{account_number}/savedorders"
@@ -411,7 +411,7 @@ def query_saved_order():
 def get_share_balance():
     #getaccess()
     f = open("access_token.txt", "r")
-    access_token = f.readline()
+    access_token = f.readline(5_000_000)
     f.close()
     bearer_key = "Bearer " + access_token
     url = "https://api.tdameritrade.com/v1/accounts"
